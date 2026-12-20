@@ -47,6 +47,7 @@ DocumentFlow предназначен для демонстрации базов
 | Контейнеризация | Docker Compose | Совместный запуск сервисов |
 
 ## Архитектура
+<img width="825" height="413" alt="image" src="https://github.com/user-attachments/assets/88328198-0224-4714-8967-e3d804fe9f4c" />
 
 ![Архитектура DocumentFlow](docs/diagrams/architecture.png)
 
