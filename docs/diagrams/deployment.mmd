@@ -1,0 +1,6 @@
+flowchart LR
+ B[Браузер сотрудника] -->|HTTPS| N[Nginx / Web]
+ N --> F[React UI]
+ F -->|REST JSON| A[Django REST API]
+ A --> D[(PostgreSQL)]
+ A --> S[(Файловое хранилище — следующий этап)]

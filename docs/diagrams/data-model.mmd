@@ -1,0 +1,12 @@
+erDiagram
+ DEPARTMENT ||--o{ USER : includes
+ USER ||--o{ DOCUMENT : creates
+ DOCUMENT ||--o{ DOCUMENT_FILE : contains
+ DOCUMENT ||--o{ TASK : generates
+ DOCUMENT ||--o{ APPROVAL : requires
+ USER ||--o{ TASK : performs
+ USER ||--o{ AUDIT_EVENT : creates
+ DOCUMENT ||--o{ AUDIT_EVENT : records
+ DOCUMENT { int document_id PK string reg_number UK string subject string status date doc_date }
+ USER { int user_id PK string full_name string email FK department_id }
+ TASK { int task_id PK int document_id FK int assignee_id string status date due_date }
