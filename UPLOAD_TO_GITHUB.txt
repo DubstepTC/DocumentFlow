@@ -1,0 +1,12 @@
+DocumentFlow — обновление существующего GitHub-репозитория
+
+1. Распакуйте архив DocumentFlow_Enhanced_Repository.zip.
+2. Откройте папку DocumentFlow внутри распакованного архива.
+3. Скопируйте всё её содержимое в локальную копию репозитория https://github.com/DubstepTC/DocumentFlow.
+4. Подтвердите замену README.md и docs/diagrams/README.md, а также добавление новых файлов diagrams (*.mmd, *.dot, *.png).
+5. В корне локального репозитория выполните:
+   git add README.md docs/diagrams
+   git commit -m "Improve README and add project diagrams"
+   git push
+
+Диаграммы README используют относительные пути docs/diagrams/*.png и Mermaid-блоки. Убедитесь, что каталог docs/diagrams загружен вместе с README.

@@ -1,0 +1,18 @@
+flowchart TB
+    subgraph Client["Клиентский уровень"]
+      Browser[Браузер сотрудника]
+      React[React UI / Vite]
+      Browser --> React
+    end
+    subgraph App["Уровень приложения"]
+      Django[Django REST API]
+      Services[Логика документов и поручений]
+      React -->|HTTP REST / JSON| Django
+      Django --> Services
+    end
+    subgraph Data["Уровень данных"]
+      PostgreSQL[(PostgreSQL)]
+      Files[(Файловое хранилище<br/>план развития)]
+      Services --> PostgreSQL
+      Services -.-> Files
+    end

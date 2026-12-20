@@ -1,0 +1,11 @@
+digraph G { rankdir=TB; graph [nodesep=0.35, ranksep=0.55]; node [shape=record,style="filled",fillcolor="#F4F8FB",color="#527A9A",fontname="DejaVu Sans",fontsize=10]; edge [fontname="DejaVu Sans",fontsize=9];
+D[label="{DOCUMENT|document_id PK|reg_number UK|doc_date; kind; subject; status}"];
+T[label="{TASK|task_id PK|document_id FK|assignee_id FK|due_date; status}"];
+U[label="{USER|user_id PK|department_id FK|full_name; email}"];
+Dep[label="{DEPARTMENT|department_id PK|name}"];
+F[label="{DOCUMENT_FILE|file_id PK|document_id FK|file_name; version}"];
+A[label="{APPROVAL|approval_id PK|document_id FK|approver_id FK|decision}"];
+Audit[label="{AUDIT_EVENT|event_id PK|user_id FK|document_id FK|action}"];
+N[label="{NOTIFICATION|notification_id PK|user_id FK|message}"];
+D->T[label="1:N"]; D->F[label="1:N"]; D->A[label="1:N"]; U->T[label="1:N"]; Dep->U[label="1:N"]; U->Audit[label="1:N"]; D->Audit[label="1:N"]; U->N[label="1:N"];
+}

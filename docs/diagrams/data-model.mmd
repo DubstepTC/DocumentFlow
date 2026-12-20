@@ -1,0 +1,62 @@
+erDiagram
+    DEPARTMENT ||--o{ USER : includes
+    USER ||--o{ DOCUMENT : creates
+    DOCUMENT ||--o{ DOCUMENT_FILE : contains
+    DOCUMENT ||--o{ TASK : generates
+    DOCUMENT ||--o{ APPROVAL : requires
+    USER ||--o{ TASK : performs
+    USER ||--o{ AUDIT_EVENT : creates
+    DOCUMENT ||--o{ AUDIT_EVENT : records
+    USER ||--o{ NOTIFICATION : receives
+    DEPARTMENT {
+      int department_id PK
+      string name
+      int manager_id FK
+    }
+    USER {
+      int user_id PK
+      string full_name
+      string email
+      int department_id FK
+    }
+    DOCUMENT {
+      int document_id PK
+      string reg_number UK
+      date doc_date
+      string kind
+      string subject
+      string status
+      int author_id FK
+    }
+    DOCUMENT_FILE {
+      int file_id PK
+      int document_id FK
+      string file_name
+      int version
+      string storage_key
+    }
+    TASK {
+      int task_id PK
+      int document_id FK
+      int assignee_id FK
+      date due_date
+      string status
+    }
+    APPROVAL {
+      int approval_id PK
+      int document_id FK
+      int approver_id FK
+      string decision
+    }
+    AUDIT_EVENT {
+      int event_id PK
+      int user_id FK
+      int document_id FK
+      string action
+    }
+    NOTIFICATION {
+      int notification_id PK
+      int user_id FK
+      string message
+      datetime created_at
+    }

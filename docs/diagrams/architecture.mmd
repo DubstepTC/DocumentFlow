@@ -1,0 +1,9 @@
+flowchart LR
+    U[Пользователь] --> B[Браузер]
+    B --> F[React + TypeScript]
+    F -->|REST / JSON| API[Django REST Framework]
+    API --> M[Модели Django / ORM]
+    M --> DB[(PostgreSQL)]
+    API --> T[Модуль документов и поручений]
+    T --> DB
+    API -.-> FS[(Файловое хранилище<br/>план развития)]

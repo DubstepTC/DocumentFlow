@@ -1,0 +1,1 @@
+digraph G {rankdir=LR; node [shape=box,style="rounded,filled",fillcolor="#EAF2F8",color="#527A9A",fontname="DejaVu Sans"]; edge [fontname="DejaVu Sans",color="#52616B"]; U[label="Пользователь"]; B[label="Браузер"]; F[label="React + TypeScript"]; API[label="Django REST API"]; ORM[label="Django ORM"]; DB[shape=cylinder,label="PostgreSQL"]; U->B->F->API->ORM->DB; }

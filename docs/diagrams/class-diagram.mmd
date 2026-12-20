@@ -1,0 +1,53 @@
+classDiagram
+    class Document {
+      +int id
+      +string reg_number
+      +date doc_date
+      +string kind
+      +string subject
+      +string author
+      +string status
+      +register()
+      +changeStatus()
+      +archive()
+    }
+    class Task {
+      +int id
+      +string title
+      +string assignee
+      +date due_date
+      +string status
+      +string result_text
+      +assign()
+      +complete()
+      +returnForRevision()
+    }
+    class User {
+      +int id
+      +string full_name
+      +string email
+      +authenticate()
+      +viewTasks()
+    }
+    class Department {
+      +int id
+      +string name
+    }
+    class DocumentFile {
+      +int id
+      +string file_name
+      +int version
+      +string storage_key
+    }
+    class Approval {
+      +int id
+      +string stage
+      +string decision
+      +approve()
+      +reject()
+    }
+    Document "1" --> "0..*" Task : поручения
+    Document "1" --> "0..*" DocumentFile : вложения
+    Document "1" --> "0..*" Approval : согласования
+    User "1" --> "0..*" Task : исполнитель
+    Department "1" --> "0..*" User : сотрудники
